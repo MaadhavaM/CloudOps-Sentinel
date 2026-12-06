@@ -42,7 +42,7 @@ export const MonitoringCharts: React.FC<MonitoringChartsProps> = ({ history = []
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-5">
         {/* CPU & Memory Utilization Chart */}
-        <div className="bg-slate-950/50 border border-slate-800/80 rounded-xl p-4">
+        <div className="bg-slate-950/50 border border-slate-800/80 rounded-xl p-4 min-w-0">
           <div className="flex items-center justify-between mb-3">
             <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-300">
               CPU & Memory Fleet Utilization (%)
@@ -50,8 +50,8 @@ export const MonitoringCharts: React.FC<MonitoringChartsProps> = ({ history = []
             <span className="text-[11px] text-slate-400">Simulated Target Fleet</span>
           </div>
 
-          <div className="h-64 w-full">
-            <ResponsiveContainer width="100%" height="100%">
+          <div className="h-64 w-full min-w-0">
+            <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={250}>
               <AreaChart data={history} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                 <defs>
                   <linearGradient id="colorCpu" x1="0" y1="0" x2="0" y2="1">
@@ -100,7 +100,7 @@ export const MonitoringCharts: React.FC<MonitoringChartsProps> = ({ history = []
         </div>
 
         {/* Request Rate & Latency Chart */}
-        <div className="bg-slate-950/50 border border-slate-800/80 rounded-xl p-4">
+        <div className="bg-slate-950/50 border border-slate-800/80 rounded-xl p-4 min-w-0">
           <div className="flex items-center justify-between mb-3">
             <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
               <Activity className="w-3.5 h-3.5 text-emerald-400" />
@@ -109,8 +109,8 @@ export const MonitoringCharts: React.FC<MonitoringChartsProps> = ({ history = []
             <span className="text-[11px] text-slate-400">Gateway Telemetry</span>
           </div>
 
-          <div className="h-64 w-full">
-            <ResponsiveContainer width="100%" height="100%">
+          <div className="h-64 w-full min-w-0">
+            <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={250}>
               <LineChart data={history} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
                 <XAxis dataKey="timestamp" stroke="#64748b" fontSize={11} tickLine={false} />

@@ -8,8 +8,9 @@ from app.services.metrics_service import MetricsService
 router = APIRouter(tags=["Health & Diagnostics"])
 
 
-@router.get(
+@router.api_route(
     "/",
+    methods=["GET", "HEAD"],
     response_model=RootResponse,
     summary="Root greeting and service status",
     description="Returns basic operational status and service information.",
@@ -25,8 +26,9 @@ def get_root() -> RootResponse:
     )
 
 
-@router.get(
+@router.api_route(
     "/health",
+    methods=["GET", "HEAD"],
     response_model=HealthResponse,
     summary="Service health status",
     description="Returns detailed uptime, environment, and subsystem health checks.",

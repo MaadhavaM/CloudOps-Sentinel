@@ -22,3 +22,9 @@ def test_health_endpoint_healthy(client: TestClient):
     assert "status" in first_component
     assert "latency_ms" in first_component
     assert first_component["status"] == "healthy"
+
+
+def test_health_head_method(client: TestClient):
+    """Verify HEAD /health returns HTTP 200 for platform uptime probes."""
+    response = client.head("/health")
+    assert response.status_code == 200

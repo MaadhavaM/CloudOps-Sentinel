@@ -58,13 +58,20 @@ export const Header: React.FC<HeaderProps> = ({
               className={`flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs font-medium transition-colors ${
                 isBackendHealthy
                   ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300'
-                  : 'bg-rose-500/10 border-rose-500/30 text-rose-300'
+                  : isLoading && !lastUpdated
+                    ? 'bg-indigo-500/10 border-indigo-500/30 text-indigo-300'
+                    : 'bg-rose-500/10 border-rose-500/30 text-rose-300'
               }`}
             >
               {isBackendHealthy ? (
                 <>
                   <Wifi className="w-3.5 h-3.5 text-emerald-400 animate-pulse" />
-                  <span>Backend: Healthy (Port 8000)</span>
+                  <span>Backend: Healthy</span>
+                </>
+              ) : isLoading && !lastUpdated ? (
+                <>
+                  <RefreshCw className="w-3.5 h-3.5 text-indigo-400 animate-spin" />
+                  <span>Backend: Connecting...</span>
                 </>
               ) : (
                 <>

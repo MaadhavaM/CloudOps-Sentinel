@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   AlertCircle,
   Code2,
@@ -14,7 +14,12 @@ import { MonitoringCharts } from './components/MonitoringCharts';
 import { InfrastructureOverview } from './components/InfrastructureOverview';
 import { DeploymentStatus } from './components/DeploymentStatus';
 import { AlertsFeed } from './components/AlertsFeed';
-import { getErrorMessage, sentinelApi } from './services/api';
+import {
+  API_BASE_URL,
+  IS_LOCAL_API,
+  getErrorMessage,
+  sentinelApi,
+} from './services/api';
 import type {
   HealthResponse,
   MetricsResponse,
@@ -30,11 +35,16 @@ export const App: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
   const [autoRefreshInterval, setAutoRefreshInterval] = useState<number>(10000);
+  const isFetchingRef = useRef<boolean>(false);
 
   /**
    * Fetch all telemetry and health data concurrently from FastAPI backend.
    */
   const fetchData = useCallback(async (showLoading: boolean = false) => {
+    if (isFetchingRef.current && !showLoading) {
+      return;
+    }
+    isFetchingRef.current = true;
     if (showLoading) {
       setIsLoading(true);
     }
@@ -54,6 +64,7 @@ export const App: React.FC = () => {
       console.error('Failed to load telemetry:', err);
       setError(getErrorMessage(err));
     } finally {
+      isFetchingRef.current = false;
       setIsLoading(false);
     }
   }, []);
@@ -110,7 +121,19 @@ export const App: React.FC = () => {
                   Retry Connection
                 </button>
                 <span className="text-[11px] text-slate-400">
-                  Tip: Run <code className="text-rose-300 bg-slate-900 px-1 py-0.5 rounded">python -m uvicorn main:app --reload</code> in the backend folder.
+                  {IS_LOCAL_API ? (
+                    <>
+                      Tip: Run{' '}
+                      <code className="text-rose-300 bg-slate-900 px-1 py-0.5 rounded">
+                        python -m uvicorn main:app --reload
+                      </code>{' '}
+                      in the backend folder.
+                    </>
+                  ) : (
+                    <>
+                      Tip: Free-tier backend services may take up to 30–45s to wake from idle. Click Retry Connection if it is still starting.
+                    </>
+                  )}
                 </span>
               </div>
             </div>
@@ -158,7 +181,7 @@ export const App: React.FC = () => {
               Built with <Heart className="w-3 h-3 text-rose-500 fill-rose-500" /> React 19 + TypeScript + FastAPI
             </span>
             <a
-              href="http://localhost:8000/docs"
+              href={`${API_BASE_URL}/docs`}
               target="_blank"
               rel="noreferrer"
               className="hover:text-indigo-300 flex items-center gap-1 transition-colors"
@@ -167,7 +190,7 @@ export const App: React.FC = () => {
               <ExternalLink className="w-3 h-3" />
             </a>
             <a
-              href="https://github.com"
+              href="https://github.com/sushmaboya/CloudOps-Sentinel"
               target="_blank"
               rel="noreferrer"
               className="hover:text-slate-200 flex items-center gap-1 transition-colors"

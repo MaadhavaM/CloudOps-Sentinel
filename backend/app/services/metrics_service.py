@@ -5,6 +5,7 @@ import time
 from datetime import datetime, timezone, timedelta
 from typing import List
 
+from app.core.config import settings
 from app.models.health import ComponentHealth
 from app.models.status import MicroserviceStatus, DeploymentInfo, SystemStatusResponse
 from app.models.metrics import (
@@ -98,13 +99,18 @@ class MetricsService:
             ),
         ]
 
+        raw_commit = settings.COMMIT_SHA or settings.RENDER_GIT_COMMIT
+        commit_sha = raw_commit[:7] if raw_commit else "phase1-base"
+        branch = settings.GIT_BRANCH or settings.RENDER_GIT_BRANCH or "master"
+        release_tag = settings.RELEASE_TAG or f"v{version}-phase1"
+
         deployment = DeploymentInfo(
             environment=environment,
             current_version=version,
-            release_tag=f"v{version}-phase1",
-            commit_sha="phase1-base",
+            release_tag=release_tag,
+            commit_sha=commit_sha,
             deployed_at=datetime.fromtimestamp(cls._start_time, timezone.utc).isoformat(),
-            branch="master",
+            branch=branch,
             ci_status="success",
             rollback_available=True,
             active_deployments_count=0,

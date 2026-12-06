@@ -44,6 +44,11 @@ export const BackendHealth: React.FC<BackendHealthProps> = ({
               <CheckCircle2 className="w-4 h-4 text-emerald-400" />
               Service Status: Operational
             </span>
+          ) : isLoading && !error ? (
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 text-xs font-medium">
+              <Clock className="w-4 h-4 text-indigo-400 animate-pulse" />
+              Service Status: Connecting...
+            </span>
           ) : (
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs font-medium">
               <XCircle className="w-4 h-4 text-rose-400" />
